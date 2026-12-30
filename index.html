@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <!-- WhatsApp / Facebook link preview: edit these lines for each client (they can't come from config.js) -->
+    <title>Walimatulurus Nama &amp; Nama</title>
+    <meta name="description" content="Walimatulurus Nama &amp; Nama · Hari, Tarikh · Nama Dewan">
+    <meta name="theme-color" content="#f6e7e7">
+    <meta property="og:title" content="Walimatulurus Nama &amp; Nama">
+    <meta property="og:description" content="Hari, Tarikh · Masa · Nama Dewan">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://username.github.io/repository-name/">
+    <meta property="og:image" content="https://username.github.io/repository-name/img/canva/letter.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a51d24'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='30' fill='%23e6c06a'>♥</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alice&family=Gloock&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="img/canva/cover.webp">
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="locked">
+
+<!-- ===== 01. OPENING COVER = Canva page 1. Tap anywhere to open. ===== -->
+<div id="cover" role="button" tabindex="0" aria-label="Sentuh untuk membuka kad jemputan">
+    <div class="cover-col">
+        <img class="cover-img" src="img/canva/cover.webp" alt="" data-alt="cover">
+        <p class="cover-hint">Sentuh untuk membuka</p>
+    </div>
+</div>
+
+<button id="music-toggle" type="button" aria-label="Main atau henti muzik" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+</button>
+<div id="petals" aria-hidden="true"></div>
+<audio id="bg-music" loop preload="none"></audio>   <!-- the song is set in config.js -->
+
+<!--
+  Each page is a 360-unit-wide artboard (720 units tall like Canva; page 4 is 960 for the extra sections), the same size as the Canva pages.
+  Layers are positioned with --x / --y / --w in Canva units (1 unit = 1/360 of the page width).
+-->
+<main id="card">
+    <h1 class="sr-only" data-text="title">Walimatulurus</h1>
+
+    <!-- ===== PAGE 2: Walimatulurus (full Canva page) ===== -->
+    <section class="board reveal" aria-label="Walimatulurus" style="--ph:509.1">
+        <img class="L" src="img/canva/page2.webp" style="--x:0;--y:0;--w:360"
+             alt="" data-alt="page2">
+    </section>
+
+    <!-- ===== PAGE 3: invitation details (full Canva page) + map links ===== -->
+    <section class="board reveal" aria-label="Butiran majlis" style="--ph:509.1">
+        <img class="L" src="img/canva/page3.webp" style="--x:0;--y:0;--w:360"
+             alt="" data-alt="page3">
+        <a class="L hotspot" data-nav="gmaps" href="#" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Google Maps" style="--x:139;--y:404;--w:44;--h:34"></a>
+        <a class="L hotspot" data-nav="waze" href="#" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Waze" style="--x:200;--y:404;--w:36;--h:34"></a>
+    </section>
+
+    <!-- ===== PAGE 4: programme (Canva) + RSVP + countdown + wishes, closed by the Canva flower border ===== -->
+    <section class="board page4 reveal" aria-label="Atur cara majlis">
+        <img class="p4-top" src="img/canva/page4-top.webp"
+             alt="" data-alt="page4">
+        <button type="button" class="L hotspot rsvp" id="rsvp" aria-label="Sahkan Kehadiran" style="--x:105.9;--y:216.7;--w:147.7;--h:37.4"></button>
+
+        <div class="p4-content">
+            <!-- This guest's own RSVP, remembered on their phone (filled in by rsvp.js) -->
+            <div class="my-rsvp" id="my-rsvp" hidden>
+                <p class="my-label">RSVP Anda</p>
+                <p class="my-name" id="my-name"></p>
+                <p class="my-status"><span class="my-badge" id="my-badge"></span><span id="my-count"></span></p>
+                <button type="button" class="cal-btn my-edit" id="my-edit">Kemaskini RSVP</button>
+            </div>
+
+            <!-- Countdown -->
+            <div class="block fade">
+                <h2 class="c-title">Menghitung Hari</h2>
+                <div class="countdown" aria-live="polite">
+                    <div><b id="cd-days">0</b><small>Hari</small></div>
+                    <div><b id="cd-hours">00</b><small>Jam</small></div>
+                    <div><b id="cd-mins">00</b><small>Minit</small></div>
+                    <div><b id="cd-secs">00</b><small>Saat</small></div>
+                </div>
+                <p class="save-label">Simpan tarikh dalam kalendar</p>
+                <div class="save-date">
+                    <a class="cal-btn" href="#" data-gcal target="_blank" rel="noopener">Google Calendar</a>
+                    <a class="cal-btn" href="event.ics">iPhone / Kalendar lain</a>
+                </div>
+            </div>
+
+            <!-- Guest wishes (newest first, written through the RSVP form) -->
+            <div class="block fade">
+                <h2 class="c-title">Ucapan Tetamu</h2>
+                <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
+                    <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
+                    <li class="empty" id="wish-end" hidden><button type="button" class="cal-btn wish-more" id="wish-more">Lihat lagi</button></li>
+                </ul>
+            </div>
+        </div>
+        <img class="p4-bottom" src="img/canva/page4-bottom.webp" alt="">
+    </section>
+</main>
+
+<!-- ===== RSVP POPUP (saved to Firebase, see rsvp.js) ===== -->
+<dialog id="rsvp-modal" aria-labelledby="rsvp-title">
+    <form id="rsvp-form" novalidate>
+        <button type="button" class="modal-close" id="rsvp-close" aria-label="Tutup">×</button>
+        <h2 id="rsvp-title">Sahkan Kehadiran</h2>
+        <p class="modal-intro">Mohon maklumkan kehadiran anda ke majlis kami. Sudah RSVP? Tak perlu hantar semula.</p>
+        <input name="nama" maxlength="100" placeholder="Nama penuh" aria-label="Nama penuh" autocomplete="name" required>
+        <select name="kehadiran" aria-label="Kehadiran" required>
+            <option value="" disabled selected hidden>Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+        <select name="jumlah" aria-label="Bilangan tetamu">
+            <option value="" disabled selected hidden>Bilangan tetamu</option>
+            <option value="1">1 orang</option>
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+            <option value="4">4 orang</option>
+            <option value="5">5 orang</option>
+        </select>
+        <textarea name="ucapan" rows="4" maxlength="1000" placeholder="Ucapan dan doa untuk pengantin…" aria-label="Ucapan"></textarea>
+        <p class="form-msg" id="rsvp-msg" role="status" aria-live="polite"></p>
+        <button type="submit" class="pill" id="rsvp-submit">Hantar</button>
+    </form>
+</dialog>
+
+<!-- ===== BOTTOM BAR: Kalendar / RSVP / Lokasi (shown after the cover opens) ===== -->
+<nav id="dock" aria-label="Menu jemputan" hidden>
+    <button type="button" data-sheet="sheet-cal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>
+        <span>Kalendar</span>
+    </button>
+    <button type="button" id="dock-rsvp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 4l8.5 5.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="m3.5 9.5 8.5 6 8.5-6"/></svg>
+        <span>RSVP</span>
+    </button>
+    <button type="button" data-sheet="sheet-loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <span>Lokasi</span>
+    </button>
+</nav>
+
+<!-- Kalendar sheet -->
+<dialog class="sheet" id="sheet-cal" aria-labelledby="sheet-cal-title">
+    <button type="button" class="modal-close" data-close aria-label="Tutup">×</button>
+    <h2 id="sheet-cal-title">Simpan Tarikh</h2>
+    <div class="sheet-date">
+        <span data-text="day"></span><b data-text="date"></b><span data-text="monthYear"></span>
+    </div>
+    <p class="sheet-sub" data-text="time"></p>
+    <div class="sheet-btns">
+        <a class="sheet-btn" href="#" data-gcal target="_blank" rel="noopener">Google Calendar</a>
+        <a class="sheet-btn alt" href="event.ics">iPhone / Kalendar lain</a>
+    </div>
+</dialog>
+
+<!-- Lokasi sheet -->
+<dialog class="sheet" id="sheet-loc" aria-labelledby="sheet-loc-title">
+    <button type="button" class="modal-close" data-close aria-label="Tutup">×</button>
+    <h2 id="sheet-loc-title">Lokasi Majlis</h2>
+    <p class="sheet-venue" data-text="venue"></p>
+    <p class="sheet-sub" data-text="address"></p>
+    <div class="sheet-btns">
+        <a class="sheet-btn" data-nav="gmaps" href="#" target="_blank" rel="noopener">Google Maps</a>
+        <a class="sheet-btn alt" data-nav="waze" href="#" target="_blank" rel="noopener">Waze</a>
+    </div>
+</dialog>
+
+<!-- Firebase: RSVP + guest wishes. Set up in config.js -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js?v=1"></script>
+<script src="rsvp.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
